@@ -65,8 +65,8 @@ export default function ProjectDetailPage() {
 
   if (isLoading || !project) {
     return (
-      <div className="min-h-screen bg-navy flex items-center justify-center">
-        <div className="animate-pulse text-gold text-xl">Loading...</div>
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#c9a66b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -145,10 +145,10 @@ export default function ProjectDetailPage() {
       {/* Back Link - Mobile */}
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-2 text-text-secondary hover:text-gold transition-colors mb-4 lg:hidden"
+        className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a66b] transition-colors mb-4 lg:hidden"
       >
         <ArrowLeft className="w-4 h-4" />
-        <span>Back to Projects</span>
+        <span className="font-light">Back to Projects</span>
       </Link>
 
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
@@ -158,20 +158,20 @@ export default function ProjectDetailPage() {
             {/* Back Link - Desktop */}
             <Link
               href="/dashboard"
-              className="hidden lg:inline-flex items-center gap-2 text-text-secondary hover:text-gold transition-colors"
+              className="hidden lg:inline-flex items-center gap-2 text-[#888] hover:text-[#c9a66b] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Projects</span>
+              <span className="font-light">Back to Projects</span>
             </Link>
 
             {/* Project Info Card */}
             <Card variant="elevated" padding="lg">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-card bg-gold/10 flex items-center justify-center shrink-0">
-                  <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-gold" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#c9a66b]/10 flex items-center justify-center shrink-0">
+                  <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#c9a66b]" />
                 </div>
                 <div className="min-w-0">
-                  <h1 className="font-semibold text-text-primary text-base sm:text-lg truncate">
+                  <h1 className="font-light text-[#fafafa] text-base sm:text-lg truncate">
                     {project.name}
                   </h1>
                   <StatusBadge status={project.status} />
@@ -179,20 +179,20 @@ export default function ProjectDetailPage() {
               </div>
 
               <div className="space-y-2 text-sm">
-                <div className="flex items-center gap-2 text-text-secondary">
-                  <MapPin className="w-4 h-4 text-text-muted shrink-0" />
+                <div className="flex items-center gap-2 text-[#888]">
+                  <MapPin className="w-4 h-4 text-[#555] shrink-0" />
                   <span className="truncate">{project.address}, {project.city}</span>
                 </div>
-                <div className="flex items-center gap-2 text-text-secondary">
-                  <Calendar className="w-4 h-4 text-text-muted shrink-0" />
+                <div className="flex items-center gap-2 text-[#888]">
+                  <Calendar className="w-4 h-4 text-[#555] shrink-0" />
                   <span>Updated {formatDate(project.updatedAt)}</span>
                 </div>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-slate/20">
+              <div className="mt-4 pt-4 border-t border-[#1a1a1a]">
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-text-secondary">Progress</span>
-                  <span className="text-text-primary font-medium">
+                  <span className="text-[#888]">Progress</span>
+                  <span className="text-[#fafafa] font-light">
                     {completion.completedCount}/{completion.totalCount}
                   </span>
                 </div>
@@ -220,12 +220,12 @@ export default function ProjectDetailPage() {
                         transition-all duration-200 text-left shrink-0 lg:shrink lg:w-full
                         ${
                           isActive
-                            ? 'bg-gold/10 text-gold'
-                            : 'text-text-secondary hover:bg-charcoal hover:text-text-primary'
+                            ? 'bg-[#c9a66b]/10 text-[#c9a66b]'
+                            : 'text-[#888] hover:bg-[#1a1a1a] hover:text-white'
                         }
                       `}
                     >
-                      <span className="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-charcoal flex items-center justify-center text-xs font-medium shrink-0">
+                      <span className="w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-[#1a1a1a] flex items-center justify-center text-xs font-light shrink-0">
                         {isComplete ? (
                           <svg
                             className="w-3 h-3 lg:w-4 lg:h-4 text-success"
@@ -241,12 +241,12 @@ export default function ProjectDetailPage() {
                             />
                           </svg>
                         ) : (
-                          <span className={isActive ? 'text-gold' : ''}>{index + 1}</span>
+                          <span className={isActive ? 'text-[#c9a66b]' : ''}>{index + 1}</span>
                         )}
                       </span>
                       <span
-                        className={`text-xs lg:text-sm font-medium whitespace-nowrap lg:whitespace-normal lg:flex-1 ${
-                          isActive ? 'text-gold' : ''
+                        className={`text-xs lg:text-sm font-light whitespace-nowrap lg:whitespace-normal lg:flex-1 ${
+                          isActive ? 'text-[#c9a66b]' : ''
                         }`}
                       >
                         <span className="lg:hidden">{section.name.split(' ')[0]}</span>
@@ -254,7 +254,7 @@ export default function ProjectDetailPage() {
                       </span>
                       <Icon
                         className={`w-4 h-4 hidden lg:block ${
-                          isActive ? 'text-gold' : isComplete ? 'text-success' : 'text-text-muted'
+                          isActive ? 'text-[#c9a66b]' : isComplete ? 'text-success' : 'text-[#555]'
                         }`}
                       />
                     </button>
@@ -293,10 +293,10 @@ export default function ProjectDetailPage() {
         {/* Main Content - Form */}
         <div className="flex-1 min-w-0">
           <div className="mb-4 lg:mb-6">
-            <h2 className="text-lg lg:text-xl font-semibold text-text-primary tracking-heading">
+            <h2 className="text-lg lg:text-xl font-light text-[#fafafa] tracking-tight">
               {sections.find((s) => s.id === activeSection)?.name}
             </h2>
-            <p className="text-text-secondary text-sm lg:text-base mt-1">
+            <p className="text-[#888] text-sm lg:text-base mt-1 font-light">
               Complete this section to continue with your feasibility analysis.
             </p>
           </div>

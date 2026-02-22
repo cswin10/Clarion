@@ -45,11 +45,11 @@ export function Header({ title, subtitle, breadcrumbs, action }: HeaderProps) {
       {/* Title and Action */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-text-primary tracking-heading">
+          <h1 className="text-xl sm:text-2xl font-light text-[#fafafa] tracking-tight">
             {title}
           </h1>
           {subtitle && (
-            <p className="text-text-secondary text-sm sm:text-base mt-1">{subtitle}</p>
+            <p className="text-[#888] text-sm sm:text-base mt-1 font-light">{subtitle}</p>
           )}
         </div>
         {action && <div className="shrink-0">{action}</div>}

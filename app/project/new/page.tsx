@@ -46,47 +46,29 @@ export default function NewProjectPage() {
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-navy flex items-center justify-center">
-        <div className="animate-pulse text-gold text-xl">Loading...</div>
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#c9a66b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'Project name is required';
-    }
-    if (!formData.address.trim()) {
-      newErrors.address = 'Property address is required';
-    }
-    if (!formData.city.trim()) {
-      newErrors.city = 'City is required';
-    }
-    if (!formData.propertyType) {
-      newErrors.propertyType = 'Property type is required';
-    }
-    if (!formData.size || formData.size <= 0) {
-      newErrors.size = 'Valid property size is required';
-    }
-    if (!formData.yearBuilt || formData.yearBuilt < 1800 || formData.yearBuilt > new Date().getFullYear()) {
+    if (!formData.name.trim()) newErrors.name = 'Project name is required';
+    if (!formData.address.trim()) newErrors.address = 'Property address is required';
+    if (!formData.city.trim()) newErrors.city = 'City is required';
+    if (!formData.propertyType) newErrors.propertyType = 'Property type is required';
+    if (!formData.size || formData.size <= 0) newErrors.size = 'Valid property size is required';
+    if (!formData.yearBuilt || formData.yearBuilt < 1800 || formData.yearBuilt > new Date().getFullYear())
       newErrors.yearBuilt = 'Valid year built is required';
-    }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
-
+    if (!validateForm()) return;
     setIsSubmitting(true);
-
     try {
       const project = createProject({
         name: formData.name,
@@ -98,7 +80,6 @@ export default function NewProjectPage() {
         clientName: formData.clientName || undefined,
         clientCompany: formData.clientCompany || undefined,
       });
-
       router.push(`/project/${project.id}`);
     } catch (error) {
       console.error('Failed to create project:', error);
@@ -108,44 +89,40 @@ export default function NewProjectPage() {
   };
 
   return (
-    <div className="min-h-screen bg-navy">
-      {/* Background decoration */}
+    <div className="min-h-screen bg-[#0a0a0a]">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-gradient-to-bl from-gold/5 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gradient-to-tr from-charcoal/50 to-transparent" />
+        <div className="absolute top-24 right-24 w-px h-[30vh] bg-gradient-to-b from-[#c9a66b]/20 to-transparent" />
+        <div className="absolute bottom-32 left-24 w-[15vw] h-px bg-gradient-to-r from-[#c9a66b]/20 to-transparent" />
       </div>
 
       <div className="relative z-10 min-h-screen flex flex-col">
-        {/* Header */}
         <header className="p-6 lg:p-8">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2 text-text-secondary hover:text-gold transition-colors"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a66b] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Projects</span>
+            <span className="text-sm font-light">Back to Projects</span>
           </Link>
         </header>
 
-        {/* Form */}
         <main className="flex-1 flex items-center justify-center p-6 lg:p-8">
-          <Card variant="elevated" className="w-full max-w-2xl">
+          <Card variant="bordered" className="w-full max-w-2xl">
             <div className="mb-8">
-              <h1 className="text-2xl font-bold text-text-primary tracking-heading mb-2">
+              <h1 className="text-2xl font-light text-[#fafafa] tracking-tight mb-2">
                 Create New Project
               </h1>
-              <p className="text-text-secondary">
+              <p className="text-[#888] font-light">
                 Enter the basic property details to get started with your feasibility analysis.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Project Details */}
               <div className="space-y-4">
-                <h2 className="text-sm font-medium text-gold uppercase tracking-wider">
+                <h2 className="text-sm font-light text-[#c9a66b] uppercase tracking-wider">
                   Project Details
                 </h2>
-                <div className="h-px bg-gradient-to-r from-gold/30 to-transparent" />
+                <div className="h-px bg-gradient-to-r from-[#c9a66b]/30 to-transparent" />
               </div>
 
               <Input
@@ -157,97 +134,37 @@ export default function NewProjectPage() {
               />
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input
-                  label="Property Address"
-                  placeholder="e.g., 42 Victoria Street"
-                  value={formData.address}
-                  onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  error={errors.address}
-                />
-
-                <Input
-                  label="City"
-                  placeholder="e.g., London"
-                  value={formData.city}
-                  onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                  error={errors.city}
-                />
+                <Input label="Property Address" placeholder="e.g., 42 Victoria Street" value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} error={errors.address} />
+                <Input label="City" placeholder="e.g., London" value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} error={errors.city} />
               </div>
 
-              {/* Property Details */}
               <div className="space-y-4 pt-4">
-                <h2 className="text-sm font-medium text-gold uppercase tracking-wider">
-                  Property Details
-                </h2>
-                <div className="h-px bg-gradient-to-r from-gold/30 to-transparent" />
+                <h2 className="text-sm font-light text-[#c9a66b] uppercase tracking-wider">Property Details</h2>
+                <div className="h-px bg-gradient-to-r from-[#c9a66b]/30 to-transparent" />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Select
-                  label="Property Type"
-                  options={propertyTypes}
-                  value={formData.propertyType}
-                  onChange={(value) => setFormData({ ...formData, propertyType: value as PropertyType })}
-                  error={errors.propertyType}
-                />
-
-                <NumberInput
-                  label="Approximate Size"
-                  placeholder="e.g., 3500"
-                  value={formData.size}
-                  onChange={(value) => setFormData({ ...formData, size: value })}
-                  suffix="sqm"
-                  min={1}
-                  error={errors.size}
-                />
+                <Select label="Property Type" options={propertyTypes} value={formData.propertyType} onChange={(value) => setFormData({ ...formData, propertyType: value as PropertyType })} error={errors.propertyType} />
+                <NumberInput label="Approximate Size" placeholder="e.g., 3500" value={formData.size} onChange={(value) => setFormData({ ...formData, size: value })} suffix="sqm" min={1} error={errors.size} />
               </div>
 
-              <NumberInput
-                label="Year Built"
-                placeholder="e.g., 1985"
-                value={formData.yearBuilt}
-                onChange={(value) => setFormData({ ...formData, yearBuilt: value })}
-                min={1800}
-                max={new Date().getFullYear()}
-                error={errors.yearBuilt}
-              />
+              <NumberInput label="Year Built" placeholder="e.g., 1985" value={formData.yearBuilt} onChange={(value) => setFormData({ ...formData, yearBuilt: value })} min={1800} max={new Date().getFullYear()} error={errors.yearBuilt} />
 
-              {/* Client Details (Optional) */}
               <div className="space-y-4 pt-4">
-                <h2 className="text-sm font-medium text-gold uppercase tracking-wider">
-                  Client Details (Optional)
-                </h2>
-                <div className="h-px bg-gradient-to-r from-gold/30 to-transparent" />
+                <h2 className="text-sm font-light text-[#c9a66b] uppercase tracking-wider">Client Details (Optional)</h2>
+                <div className="h-px bg-gradient-to-r from-[#c9a66b]/30 to-transparent" />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input
-                  label="Client Name"
-                  placeholder="e.g., John Smith"
-                  value={formData.clientName}
-                  onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
-                />
-
-                <Input
-                  label="Client Company"
-                  placeholder="e.g., Blackstone Capital"
-                  value={formData.clientCompany}
-                  onChange={(e) => setFormData({ ...formData, clientCompany: e.target.value })}
-                />
+                <Input label="Client Name" placeholder="e.g., John Smith" value={formData.clientName} onChange={(e) => setFormData({ ...formData, clientName: e.target.value })} />
+                <Input label="Client Company" placeholder="e.g., Blackstone Capital" value={formData.clientCompany} onChange={(e) => setFormData({ ...formData, clientCompany: e.target.value })} />
               </div>
 
-              {/* Actions */}
-              <div className="flex justify-end gap-4 pt-6 border-t border-slate/20">
+              <div className="flex justify-end gap-4 pt-6 border-t border-[#1a1a1a]">
                 <Link href="/dashboard">
-                  <Button variant="ghost" type="button">
-                    Cancel
-                  </Button>
+                  <Button variant="ghost" type="button">Cancel</Button>
                 </Link>
-                <Button
-                  type="submit"
-                  isLoading={isSubmitting}
-                  rightIcon={<ArrowRight className="w-4 h-4" />}
-                >
+                <Button type="submit" isLoading={isSubmitting} rightIcon={<ArrowRight className="w-4 h-4" />}>
                   Create Project
                 </Button>
               </div>

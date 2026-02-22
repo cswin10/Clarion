@@ -36,7 +36,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <div className="relative">
           {leftAddon && (
             <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-              <span className="text-text-secondary text-sm">{leftAddon}</span>
+              <span className="text-[#666] text-sm">{leftAddon}</span>
             </div>
           )}
           <input
@@ -44,15 +44,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             className={`
               w-full
-              bg-navy
-              border border-slate/50
-              rounded-input
+              bg-[#0a0a0a]
+              border border-[#222]
+              rounded-lg
               px-4 py-2.5
-              text-text-primary
-              placeholder-text-muted
+              text-[#fafafa]
+              placeholder-[#555]
+              font-light
               transition-all duration-200
               input-focus-gold
-              hover:border-slate
+              hover:border-[#333]
               disabled:opacity-50 disabled:cursor-not-allowed
               ${leftAddon ? 'pl-10' : ''}
               ${rightAddon ? 'pr-10' : ''}
@@ -63,13 +64,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           />
           {rightAddon && (
             <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-              <span className="text-text-secondary text-sm">{rightAddon}</span>
+              <span className="text-[#666] text-sm">{rightAddon}</span>
             </div>
           )}
         </div>
         {error && <p className="mt-1.5 text-sm text-danger">{error}</p>}
         {hint && !error && (
-          <p className="mt-1.5 text-sm text-text-muted">{hint}</p>
+          <p className="mt-1.5 text-sm text-[#555]">{hint}</p>
         )}
       </div>
     );

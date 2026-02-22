@@ -93,15 +93,15 @@ export function Scorecard({ results }: Props) {
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="bg-charcoal">
-              <th className="text-left px-6 py-4 text-sm font-medium text-text-secondary border-b border-slate/20">
+            <tr className="bg-[#0f0f0f]">
+              <th className="text-left px-6 py-4 text-sm font-medium text-[#888] border-b border-[#1a1a1a]">
                 Metric
               </th>
               <th
                 className={`text-center px-6 py-4 text-sm font-medium border-b ${
                   isRecommended('A')
-                    ? 'text-gold bg-gold/10 border-gold/30'
-                    : 'text-text-secondary border-slate/20'
+                    ? 'text-[#c9a66b] bg-[#c9a66b]/10 border-[#c9a66b]/30'
+                    : 'text-[#888] border-[#1a1a1a]'
                 }`}
               >
                 Scenario A
@@ -112,8 +112,8 @@ export function Scorecard({ results }: Props) {
               <th
                 className={`text-center px-6 py-4 text-sm font-medium border-b ${
                   isRecommended('B')
-                    ? 'text-gold bg-gold/10 border-gold/30'
-                    : 'text-text-secondary border-slate/20'
+                    ? 'text-[#c9a66b] bg-[#c9a66b]/10 border-[#c9a66b]/30'
+                    : 'text-[#888] border-[#1a1a1a]'
                 }`}
               >
                 Scenario B
@@ -124,8 +124,8 @@ export function Scorecard({ results }: Props) {
               <th
                 className={`text-center px-6 py-4 text-sm font-medium border-b ${
                   isRecommended('C')
-                    ? 'text-gold bg-gold/10 border-gold/30'
-                    : 'text-text-secondary border-slate/20'
+                    ? 'text-[#c9a66b] bg-[#c9a66b]/10 border-[#c9a66b]/30'
+                    : 'text-[#888] border-[#1a1a1a]'
                 }`}
               >
                 Scenario C
@@ -139,46 +139,46 @@ export function Scorecard({ results }: Props) {
             {metrics.map((metric, index) => (
               <tr
                 key={metric.label}
-                className={index % 2 === 0 ? 'bg-navy' : 'bg-navy/50'}
+                className={index % 2 === 0 ? 'bg-[#0a0a0a]' : 'bg-[#0a0a0a]/50'}
               >
                 <td
                   className={`px-6 py-3 text-sm ${
                     metric.highlight
-                      ? 'text-text-primary font-medium'
-                      : 'text-text-secondary'
+                      ? 'text-[#fafafa] font-medium'
+                      : 'text-[#888]'
                   }`}
                 >
                   {metric.label}
                 </td>
                 <td
                   className={`text-center px-6 py-3 text-sm ${
-                    isRecommended('A') ? 'bg-gold/5' : ''
+                    isRecommended('A') ? 'bg-[#c9a66b]/5' : ''
                   } ${
                     metric.highlight
-                      ? 'text-gold font-semibold'
-                      : 'text-text-primary'
+                      ? 'text-[#c9a66b] font-light'
+                      : 'text-[#fafafa]'
                   }`}
                 >
                   {metric.format(metric.valueA as never)}
                 </td>
                 <td
                   className={`text-center px-6 py-3 text-sm ${
-                    isRecommended('B') ? 'bg-gold/5' : ''
+                    isRecommended('B') ? 'bg-[#c9a66b]/5' : ''
                   } ${
                     metric.highlight
-                      ? 'text-gold font-semibold'
-                      : 'text-text-primary'
+                      ? 'text-[#c9a66b] font-light'
+                      : 'text-[#fafafa]'
                   }`}
                 >
                   {metric.format(metric.valueB as never)}
                 </td>
                 <td
                   className={`text-center px-6 py-3 text-sm ${
-                    isRecommended('C') ? 'bg-gold/5' : ''
+                    isRecommended('C') ? 'bg-[#c9a66b]/5' : ''
                   } ${
                     metric.highlight
-                      ? 'text-gold font-semibold'
-                      : 'text-text-primary'
+                      ? 'text-[#c9a66b] font-light'
+                      : 'text-[#fafafa]'
                   }`}
                 >
                   {metric.format(metric.valueC as never)}

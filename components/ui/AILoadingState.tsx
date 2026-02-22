@@ -22,9 +22,9 @@ export function AILoadingState({ message, subMessage }: Props) {
         </div>
       </div>
 
-      <p className="text-lg font-medium text-text-primary mb-2">{message}</p>
+      <p className="text-lg font-light text-[#fafafa] mb-2">{message}</p>
       {subMessage && (
-        <p className="text-sm text-text-secondary">{subMessage}</p>
+        <p className="text-sm text-[#888]">{subMessage}</p>
       )}
 
       {/* Progress dots */}
@@ -48,8 +48,8 @@ export function AILoadingState({ message, subMessage }: Props) {
 
 export function AILoadingOverlay({ message, subMessage }: Props) {
   return (
-    <div className="fixed inset-0 z-50 bg-navy/90 backdrop-blur-sm flex items-center justify-center">
-      <div className="bg-charcoal rounded-card p-12 border border-slate/20 shadow-2xl max-w-md w-full mx-4">
+    <div className="fixed inset-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-sm flex items-center justify-center">
+      <div className="bg-[#0f0f0f] rounded-2xl p-12 border border-[#1a1a1a] shadow-2xl max-w-md w-full mx-4">
         <AILoadingState message={message} subMessage={subMessage} />
       </div>
     </div>

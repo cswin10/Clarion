@@ -20,13 +20,13 @@ export const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
             {label && (
               <label
                 htmlFor={toggleId}
-                className="text-sm font-medium text-text-primary cursor-pointer"
+                className="text-sm font-light text-[#fafafa] cursor-pointer"
               >
                 {label}
               </label>
             )}
             {description && (
-              <p className="text-sm text-text-secondary mt-0.5">{description}</p>
+              <p className="text-sm text-[#888] mt-0.5">{description}</p>
             )}
           </div>
         )}
@@ -41,9 +41,9 @@ export const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
             cursor-pointer rounded-full
             border-2 border-transparent
             transition-colors duration-200 ease-in-out
-            focus:outline-none focus:ring-2 focus:ring-gold/30 focus:ring-offset-2 focus:ring-offset-navy
+            focus:outline-none focus:ring-2 focus:ring-[#c9a66b]/30 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]
             disabled:opacity-50 disabled:cursor-not-allowed
-            ${checked ? 'bg-gold' : 'bg-slate'}
+            ${checked ? 'bg-[#c9a66b]' : 'bg-[#333]'}
           `}
         >
           <span

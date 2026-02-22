@@ -9,10 +9,10 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const variantStyles = {
-  default: 'bg-charcoal',
-  elevated: 'bg-gradient-card shadow-card',
-  bordered: 'bg-charcoal border border-slate/30',
-  gold: 'bg-charcoal border border-gold/30 shadow-gold',
+  default: 'bg-[#0f0f0f]',
+  elevated: 'bg-[#0f0f0f]/50 shadow-card',
+  bordered: 'bg-[#0f0f0f]/50 border border-[#1a1a1a]',
+  gold: 'bg-[#0f0f0f]/50 border border-[#c9a66b]/30 shadow-gold',
 };
 
 const paddingStyles = {
@@ -38,7 +38,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={`
-          rounded-card
+          rounded-2xl
           ${variantStyles[variant]}
           ${paddingStyles[padding]}
           ${hover ? 'card-hover cursor-pointer' : ''}
@@ -69,11 +69,11 @@ export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
         {...props}
       >
         <div>
-          <h3 className="text-lg font-semibold text-text-primary tracking-heading">
+          <h3 className="text-lg font-light text-[#fafafa]">
             {title}
           </h3>
           {subtitle && (
-            <p className="text-sm text-text-secondary mt-1">{subtitle}</p>
+            <p className="text-sm text-[#888] mt-1">{subtitle}</p>
           )}
         </div>
         {action && <div>{action}</div>}
@@ -105,7 +105,7 @@ export const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
     return (
       <div
         ref={ref}
-        className={`mt-4 pt-4 border-t border-slate/20 ${className}`}
+        className={`mt-4 pt-4 border-t border-[#1a1a1a] ${className}`}
         {...props}
       >
         {children}

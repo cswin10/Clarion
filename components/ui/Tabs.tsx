@@ -39,7 +39,7 @@ interface TabListProps {
 export function TabList({ children, className = '' }: TabListProps) {
   return (
     <div
-      className={`flex border-b border-slate/20 ${className}`}
+      className={`flex border-b border-[#1a1a1a] ${className}`}
       role="tablist"
     >
       {children}
@@ -75,8 +75,8 @@ export function Tab({ id, children, icon, disabled = false }: TabProps) {
         transition-all duration-200
         ${
           isActive
-            ? 'border-gold text-gold'
-            : 'border-transparent text-text-secondary hover:text-text-primary hover:border-slate/50'
+            ? 'border-[#c9a66b] text-[#c9a66b]'
+            : 'border-transparent text-[#888] hover:text-white hover:border-[#333]'
         }
         ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
       `}
@@ -161,8 +161,8 @@ export function VerticalTab({
         transition-all duration-200
         ${
           isActive
-            ? 'bg-gold/10 text-gold border-l-2 border-gold'
-            : 'text-text-secondary hover:text-text-primary hover:bg-charcoal'
+            ? 'bg-[#c9a66b]/10 text-[#c9a66b] border-l-2 border-[#c9a66b]'
+            : 'text-[#888] hover:text-white hover:bg-[#1a1a1a]'
         }
         ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
       `}

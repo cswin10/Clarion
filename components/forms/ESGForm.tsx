@@ -125,7 +125,7 @@ export function ESGForm({ initialData, onSave }: Props) {
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Energy Performance */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Energy Performance
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -159,7 +159,7 @@ export function ESGForm({ initialData, onSave }: Props) {
 
       {/* Carbon & Environment */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Carbon & Environment
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -201,7 +201,7 @@ export function ESGForm({ initialData, onSave }: Props) {
 
       {/* Regulatory Compliance */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Regulatory Compliance
         </h3>
         <div className="mb-6">
@@ -234,7 +234,7 @@ export function ESGForm({ initialData, onSave }: Props) {
 
       {/* Social & Governance */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Social & Governance
         </h3>
 
@@ -247,12 +247,12 @@ export function ESGForm({ initialData, onSave }: Props) {
                 type="button"
                 onClick={() => toggleWellbeingFeature(feature.value)}
                 className={`
-                  px-4 py-2 rounded-button text-sm font-medium
+                  px-4 py-2 rounded-full text-sm font-medium
                   transition-all duration-200
                   ${
                     formData.occupierWellbeingFeatures.includes(feature.value)
-                      ? 'bg-gold text-navy'
-                      : 'bg-charcoal text-text-secondary hover:bg-slate hover:text-text-primary border border-slate/30'
+                      ? 'bg-[#c9a66b] text-[#0a0a0a]'
+                      : 'bg-[#0f0f0f] text-[#888] hover:bg-[#444] hover:text-white border border-[#222]'
                   }
                 `}
               >

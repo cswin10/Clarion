@@ -51,17 +51,18 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             className={`
               w-full
               appearance-none
-              bg-navy
-              border border-slate/50
-              rounded-input
+              bg-[#0a0a0a]
+              border border-[#222]
+              rounded-lg
               px-4 py-2.5
               pr-10
-              text-text-primary
+              text-[#fafafa]
+              font-light
               transition-all duration-200
               input-focus-gold
-              hover:border-slate
+              hover:border-[#333]
               disabled:opacity-50 disabled:cursor-not-allowed
-              ${!value ? 'text-text-muted' : ''}
+              ${!value ? 'text-[#555]' : ''}
               ${error ? 'border-danger focus:border-danger focus:ring-danger/20' : ''}
               ${className}
             `}
@@ -77,7 +78,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ))}
           </select>
           <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-            <ChevronDown className="w-4 h-4 text-text-secondary" />
+            <ChevronDown className="w-4 h-4 text-[#666]" />
           </div>
         </div>
         {error && <p className="mt-1.5 text-sm text-danger">{error}</p>}

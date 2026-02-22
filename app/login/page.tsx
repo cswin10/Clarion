@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useApp } from '@/lib/store';
-import { Mail, Lock, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Mail, Lock, ArrowRight, ArrowLeft, Building2 } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -43,145 +43,58 @@ export default function LoginPage() {
 
   if (appLoading) {
     return (
-      <div className="min-h-screen bg-navy flex items-center justify-center">
-        <div className="animate-pulse text-gold text-xl">Loading...</div>
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#c9a66b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-navy flex">
+    <div className="min-h-screen bg-[#0a0a0a] flex">
       {/* Left Panel - Branding */}
-      <div className="hidden lg:flex lg:w-[60%] relative overflow-hidden bg-gradient-to-br from-navy via-navy-light to-charcoal">
-        {/* Decorative curved lines */}
-        <svg
-          className="absolute inset-0 w-full h-full"
-          viewBox="0 0 800 600"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          {/* Large curved line 1 */}
-          <path
-            d="M-100,300 Q200,100 500,250 T900,200"
-            fill="none"
-            stroke="url(#goldGradient)"
-            strokeWidth="1"
-            opacity="0.3"
-          />
-          {/* Large curved line 2 */}
-          <path
-            d="M-50,450 Q250,300 550,400 T950,350"
-            fill="none"
-            stroke="url(#goldGradient)"
-            strokeWidth="1"
-            opacity="0.2"
-          />
-          {/* Smaller accent curves */}
-          <path
-            d="M100,500 Q300,400 500,480"
-            fill="none"
-            stroke="url(#goldGradient)"
-            strokeWidth="0.5"
-            opacity="0.4"
-          />
-          <path
-            d="M600,100 Q700,200 650,350"
-            fill="none"
-            stroke="url(#goldGradient)"
-            strokeWidth="0.5"
-            opacity="0.3"
-          />
-          {/* Diagonal lines */}
-          <line
-            x1="0"
-            y1="600"
-            x2="300"
-            y2="400"
-            stroke="url(#goldGradient)"
-            strokeWidth="0.5"
-            opacity="0.15"
-          />
-          <line
-            x1="500"
-            y1="0"
-            x2="800"
-            y2="300"
-            stroke="url(#goldGradient)"
-            strokeWidth="0.5"
-            opacity="0.15"
-          />
-          <defs>
-            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#D4A853" stopOpacity="0" />
-              <stop offset="50%" stopColor="#D4A853" stopOpacity="1" />
-              <stop offset="100%" stopColor="#D4A853" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
-
-        {/* Abstract building silhouette */}
-        <div className="absolute bottom-0 right-0 w-full h-1/2 opacity-5">
-          <svg viewBox="0 0 400 200" className="w-full h-full">
-            <rect x="50" y="50" width="60" height="150" fill="#D4A853" />
-            <rect x="130" y="80" width="80" height="120" fill="#D4A853" />
-            <rect x="230" y="30" width="50" height="170" fill="#D4A853" />
-            <rect x="300" y="100" width="70" height="100" fill="#D4A853" />
-          </svg>
-        </div>
+      <div className="hidden lg:flex lg:w-[60%] relative overflow-hidden">
+        {/* Architectural accents */}
+        <div className="absolute top-24 right-24 w-px h-[30vh] bg-gradient-to-b from-[#c9a66b]/30 to-transparent" />
+        <div className="absolute bottom-32 left-24 w-[15vw] h-px bg-gradient-to-r from-[#c9a66b]/30 to-transparent" />
+        <div className="absolute top-16 left-16 w-12 h-px bg-[#c9a66b]/30" />
+        <div className="absolute top-16 left-16 w-px h-12 bg-[#c9a66b]/30" />
 
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-center px-16 lg:px-24">
-          <div className="mb-8">
-            <h1 className="text-5xl lg:text-6xl font-bold text-text-primary tracking-heading mb-4">
-              Clarion
+          <div className="mb-12">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-8 h-8 rounded bg-[#c9a66b]/10 flex items-center justify-center">
+                <Building2 className="w-4 h-4 text-[#c9a66b]" />
+              </div>
+              <span className="text-lg tracking-[0.15em] font-light">CLARION</span>
+            </div>
+            <h1 className="text-5xl lg:text-6xl font-extralight tracking-tight mb-6">
+              Clear decisions
+              <br />
+              <span className="italic font-normal text-[#c9a66b]">for complex assets</span>
             </h1>
-            <div className="h-1 w-24 bg-gradient-to-r from-gold to-gold-dark rounded-full mb-6" />
-            <p className="text-xl text-text-secondary max-w-md leading-relaxed">
-              Clear decisions for complex assets.
+            <div className="w-24 h-px bg-[#333] mb-8" />
+            <p className="text-lg text-[#888] font-light max-w-md leading-relaxed">
+              AI-powered scenario modelling for asset managers, acquisitions teams, and investment committees.
             </p>
           </div>
 
-          <div className="space-y-6 max-w-md">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
-                <div className="w-2 h-2 rounded-full bg-gold" />
+          <div className="space-y-8 max-w-md">
+            {[
+              { title: 'Comprehensive Analysis', description: 'Transform complex property data into actionable investment insights.' },
+              { title: 'Scenario Modelling', description: 'Compare multiple development scenarios with automated financial projections.' },
+              { title: 'Professional Reports', description: 'Export investor-ready PDF reports with full scenario breakdowns.' },
+            ].map((item, i) => (
+              <div key={i} className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full bg-[#c9a66b]/10 flex items-center justify-center shrink-0">
+                  <div className="w-2 h-2 rounded-full bg-[#c9a66b]" />
+                </div>
+                <div>
+                  <h3 className="text-[#fafafa] font-light mb-1">{item.title}</h3>
+                  <p className="text-sm text-[#666] font-light">{item.description}</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-text-primary font-medium mb-1">
-                  Comprehensive Analysis
-                </h3>
-                <p className="text-sm text-text-secondary">
-                  Transform complex property data into actionable investment insights.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
-                <div className="w-2 h-2 rounded-full bg-gold" />
-              </div>
-              <div>
-                <h3 className="text-text-primary font-medium mb-1">
-                  Scenario Modelling
-                </h3>
-                <p className="text-sm text-text-secondary">
-                  Compare multiple development scenarios with automated financial projections.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
-                <div className="w-2 h-2 rounded-full bg-gold" />
-              </div>
-              <div>
-                <h3 className="text-text-primary font-medium mb-1">
-                  Professional Reports
-                </h3>
-                <p className="text-sm text-text-secondary">
-                  Export investor-ready PDF reports with full scenario breakdowns.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -189,28 +102,30 @@ export default function LoginPage() {
       {/* Right Panel - Login Form */}
       <div className="w-full lg:w-[40%] flex items-center justify-center p-8 lg:p-16">
         <div className="w-full max-w-md">
-          {/* Back to landing */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-text-secondary hover:text-gold transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a66b] transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to home</span>
+            <span className="text-sm font-light">Back to home</span>
           </Link>
 
           {/* Mobile logo */}
           <div className="lg:hidden mb-12 text-center">
-            <h1 className="text-4xl font-bold text-text-primary tracking-heading mb-2">
-              Clarion
-            </h1>
-            <p className="text-text-secondary">Clear decisions for complex assets.</p>
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="w-8 h-8 rounded bg-[#c9a66b]/10 flex items-center justify-center">
+                <Building2 className="w-4 h-4 text-[#c9a66b]" />
+              </div>
+              <span className="text-lg tracking-[0.15em] font-light">CLARION</span>
+            </div>
+            <p className="text-[#888] font-light">Clear decisions for complex assets.</p>
           </div>
 
           <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-text-primary tracking-heading mb-2">
+            <h2 className="text-2xl font-light text-[#fafafa] tracking-tight mb-2">
               Welcome back
             </h2>
-            <p className="text-text-secondary">
+            <p className="text-[#888] font-light">
               Sign in to access your projects
             </p>
           </div>
@@ -237,7 +152,7 @@ export default function LoginPage() {
             />
 
             {error && (
-              <div className="p-3 rounded-input bg-danger/10 border border-danger/30 text-danger text-sm">
+              <div className="p-3 rounded-lg bg-danger/10 border border-danger/30 text-danger text-sm">
                 {error}
               </div>
             )}
@@ -253,8 +168,8 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-8 pt-8 border-t border-slate/20">
-            <p className="text-sm text-text-muted text-center">
+          <div className="mt-8 pt-8 border-t border-[#1a1a1a]">
+            <p className="text-sm text-[#555] text-center font-light">
               Demo mode: Enter any email and password to sign in
             </p>
           </div>

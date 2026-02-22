@@ -98,7 +98,7 @@ export function PlanningForm({ initialData, onSave }: Props) {
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Current Status */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Current Status
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -137,7 +137,7 @@ export function PlanningForm({ initialData, onSave }: Props) {
 
       {/* Development Potential */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Development Potential
         </h3>
         <div className="mb-6">
@@ -180,7 +180,7 @@ export function PlanningForm({ initialData, onSave }: Props) {
 
       {/* Planning History */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Planning History
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

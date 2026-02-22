@@ -24,8 +24,8 @@ export default function ComparePage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-navy flex items-center justify-center">
-        <div className="animate-pulse text-gold text-xl">Loading...</div>
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#c9a66b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -61,13 +61,13 @@ export default function ComparePage() {
       {completedProjects.length === 0 ? (
         <Card variant="bordered" className="text-center py-16">
           <div className="flex flex-col items-center">
-            <div className="w-20 h-20 rounded-full bg-charcoal flex items-center justify-center mb-6">
-              <GitCompareArrows className="w-10 h-10 text-text-muted" />
+            <div className="w-20 h-20 rounded-full bg-[#0f0f0f] flex items-center justify-center mb-6">
+              <GitCompareArrows className="w-10 h-10 text-[#555]" />
             </div>
-            <h3 className="text-xl font-semibold text-text-primary mb-2">
+            <h3 className="text-xl font-light text-[#fafafa] mb-2">
               No completed analyses yet
             </h3>
-            <p className="text-text-secondary mb-8 max-w-md">
+            <p className="text-[#888] mb-8 max-w-md">
               Complete at least two project analyses to compare them side by side.
             </p>
           </div>
@@ -76,7 +76,7 @@ export default function ComparePage() {
         <div className="space-y-8">
           {/* Project Selection */}
           <Card variant="bordered" padding="lg">
-            <h3 className="text-lg font-semibold text-text-primary mb-4">
+            <h3 className="text-lg font-light text-[#fafafa] mb-4">
               Select Projects to Compare (up to 4)
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -90,31 +90,31 @@ export default function ComparePage() {
                       p-4 rounded-card border-2 text-left transition-all
                       ${
                         isSelected
-                          ? 'border-gold bg-gold/10'
-                          : 'border-slate/30 hover:border-slate/50 bg-charcoal'
+                          ? 'border-[#c9a66b] bg-[#c9a66b]/10'
+                          : 'border-[#222] hover:border-[#333] bg-[#0f0f0f]'
                       }
                     `}
                   >
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded bg-gold/10 flex items-center justify-center shrink-0">
-                          <Building2 className="w-4 h-4 text-gold" />
+                        <div className="w-8 h-8 rounded bg-[#c9a66b]/10 flex items-center justify-center shrink-0">
+                          <Building2 className="w-4 h-4 text-[#c9a66b]" />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-medium text-text-primary truncate">
+                          <p className="font-medium text-[#fafafa] truncate">
                             {project.name}
                           </p>
-                          <p className="text-xs text-text-secondary truncate">
+                          <p className="text-xs text-[#888] truncate">
                             {project.city}
                           </p>
                         </div>
                       </div>
                       <div
                         className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                          isSelected ? 'border-gold bg-gold' : 'border-slate'
+                          isSelected ? 'border-[#c9a66b] bg-gold' : 'border-[#333]'
                         }`}
                       >
-                        {isSelected && <Check className="w-3 h-3 text-navy" />}
+                        {isSelected && <Check className="w-3 h-3 text-[#0a0a0a]" />}
                       </div>
                     </div>
                   </button>
@@ -129,28 +129,28 @@ export default function ComparePage() {
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-slate/20">
-                      <th className="px-6 py-4 text-left text-sm font-medium text-text-secondary bg-charcoal">
+                    <tr className="border-b border-[#333]/20">
+                      <th className="px-6 py-4 text-left text-sm font-medium text-[#888] bg-[#0f0f0f]">
                         Metric
                       </th>
                       {selectedProjectData.map((project) => (
                         <th
                           key={project.id}
-                          className="px-6 py-4 text-left text-sm font-medium text-text-primary bg-charcoal min-w-[180px]"
+                          className="px-6 py-4 text-left text-sm font-medium text-[#fafafa] bg-[#0f0f0f] min-w-[180px]"
                         >
                           <div className="flex items-center gap-2">
-                            <Building2 className="w-4 h-4 text-gold" />
+                            <Building2 className="w-4 h-4 text-[#c9a66b]" />
                             {project.name}
                           </div>
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate/10">
+                  <tbody className="divide-y divide-[#1a1a1a]">
                     {/* Property Details */}
-                    <tr className="bg-navy/50">
+                    <tr className="bg-[#0a0a0a]/50">
                       <td colSpan={selectedProjectData.length + 1} className="px-6 py-2">
-                        <span className="text-xs font-semibold text-gold uppercase tracking-wider">
+                        <span className="text-xs font-light text-[#c9a66b] uppercase tracking-wider">
                           Property Details
                         </span>
                       </td>
@@ -169,15 +169,15 @@ export default function ComparePage() {
                     />
 
                     {/* Recommendation */}
-                    <tr className="bg-navy/50">
+                    <tr className="bg-[#0a0a0a]/50">
                       <td colSpan={selectedProjectData.length + 1} className="px-6 py-2">
-                        <span className="text-xs font-semibold text-gold uppercase tracking-wider">
+                        <span className="text-xs font-light text-[#c9a66b] uppercase tracking-wider">
                           Analysis Result
                         </span>
                       </td>
                     </tr>
                     <tr>
-                      <td className="px-6 py-3 text-sm text-text-secondary">
+                      <td className="px-6 py-3 text-sm text-[#888]">
                         Recommendation
                       </td>
                       {selectedProjectData.map((p) => (
@@ -207,9 +207,9 @@ export default function ComparePage() {
                     />
 
                     {/* Financial Metrics */}
-                    <tr className="bg-navy/50">
+                    <tr className="bg-[#0a0a0a]/50">
                       <td colSpan={selectedProjectData.length + 1} className="px-6 py-2">
-                        <span className="text-xs font-semibold text-gold uppercase tracking-wider">
+                        <span className="text-xs font-light text-[#c9a66b] uppercase tracking-wider">
                           Financial Metrics (Recommended Scenario)
                         </span>
                       </td>
@@ -253,9 +253,9 @@ export default function ComparePage() {
                     />
 
                     {/* Risk & ESG */}
-                    <tr className="bg-navy/50">
+                    <tr className="bg-[#0a0a0a]/50">
                       <td colSpan={selectedProjectData.length + 1} className="px-6 py-2">
-                        <span className="text-xs font-semibold text-gold uppercase tracking-wider">
+                        <span className="text-xs font-light text-[#c9a66b] uppercase tracking-wider">
                           Risk & ESG
                         </span>
                       </td>
@@ -281,7 +281,7 @@ export default function ComparePage() {
                       )}
                     />
                     <tr>
-                      <td className="px-6 py-3 text-sm text-text-secondary">MEES Compliant</td>
+                      <td className="px-6 py-3 text-sm text-[#888]">MEES Compliant</td>
                       {selectedProjectData.map((p) => (
                         <td key={p.id} className="px-6 py-3">
                           {p.results?.scenarios[p.results.recommendedScenario].meesCompliant ? (
@@ -312,7 +312,7 @@ export default function ComparePage() {
 
           {selectedProjectData.length === 1 && (
             <Card variant="bordered" className="text-center py-8">
-              <p className="text-text-secondary">
+              <p className="text-[#888]">
                 Select at least one more project to compare.
               </p>
             </Card>
@@ -350,12 +350,12 @@ function ComparisonRow({ label, values, highlight }: ComparisonRowProps) {
 
   return (
     <tr>
-      <td className="px-6 py-3 text-sm text-text-secondary">{label}</td>
+      <td className="px-6 py-3 text-sm text-[#888]">{label}</td>
       {values.map((value, index) => (
         <td
           key={index}
           className={`px-6 py-3 text-sm ${
-            index === highlightIndex ? 'text-gold font-semibold' : 'text-text-primary'
+            index === highlightIndex ? 'text-[#c9a66b] font-light' : 'text-[#fafafa]'
           }`}
         >
           {index === highlightIndex && <TrendingUp className="w-3 h-3 inline mr-1" />}

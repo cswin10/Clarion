@@ -59,8 +59,8 @@ export default function SettingsPage() {
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-navy flex items-center justify-center">
-        <div className="animate-pulse text-gold text-xl">Loading...</div>
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#c9a66b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -99,10 +99,10 @@ export default function SettingsPage() {
     <PageWrapper>
       <div className="max-w-4xl mx-auto">
         <div className="mb-6 sm:mb-8">
-          <h1 className="text-xl sm:text-2xl font-bold text-text-primary tracking-heading mb-2">
+          <h1 className="text-xl sm:text-2xl font-light text-[#fafafa] tracking-tight mb-2">
             Settings
           </h1>
-          <p className="text-text-secondary text-sm sm:text-base">
+          <p className="text-[#888] text-sm sm:text-base">
             Manage your account settings and preferences
           </p>
         </div>
@@ -124,13 +124,13 @@ export default function SettingsPage() {
                       transition-all duration-200 text-left shrink-0 lg:shrink lg:w-full
                       ${
                         isActive
-                          ? 'bg-gold/10 text-gold'
-                          : 'text-text-secondary hover:bg-charcoal hover:text-text-primary'
+                          ? 'bg-[#c9a66b]/10 text-[#c9a66b]'
+                          : 'text-[#888] hover:bg-[#1a1a1a] hover:text-[#fafafa]'
                       }
                     `}
                   >
                     <Icon className="w-4 h-4" />
-                    <span className="text-xs lg:text-sm font-medium whitespace-nowrap">{tab.label}</span>
+                    <span className="text-xs lg:text-sm font-light whitespace-nowrap">{tab.label}</span>
                   </button>
                 );
               })}
@@ -142,14 +142,14 @@ export default function SettingsPage() {
             {/* Profile Tab */}
             {activeTab === 'profile' && (
               <Card variant="elevated" padding="lg">
-                <h2 className="text-lg font-semibold text-text-primary mb-6">
+                <h2 className="text-lg font-light text-[#fafafa] mb-6">
                   Profile Settings
                 </h2>
 
                 <div className="space-y-6">
                   <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-charcoal flex items-center justify-center">
-                      <User className="w-8 h-8 sm:w-10 sm:h-10 text-text-secondary" />
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#1a1a1a] flex items-center justify-center">
+                      <User className="w-8 h-8 sm:w-10 sm:h-10 text-[#888]" />
                     </div>
                     <Button variant="outline" size="sm">
                       Change Avatar
@@ -199,17 +199,17 @@ export default function SettingsPage() {
             {/* AI Settings Tab */}
             {activeTab === 'ai' && (
               <Card variant="elevated" padding="lg">
-                <h2 className="text-lg font-semibold text-text-primary mb-2">
+                <h2 className="text-lg font-light text-[#fafafa] mb-2">
                   AI Settings
                 </h2>
-                <p className="text-text-secondary text-sm mb-6">
+                <p className="text-[#888] text-sm mb-6">
                   Configure how Clarion uses AI to enhance your analysis
                 </p>
 
                 <div className="space-y-6">
-                  <div className="p-4 rounded-card bg-gold/10 border border-gold/20">
-                    <h3 className="font-medium text-gold mb-2">API Key Configuration</h3>
-                    <p className="text-sm text-text-secondary mb-4">
+                  <div className="p-4 rounded-card bg-[#c9a66b]/10 border border-[#c9a66b]/20">
+                    <h3 className="font-light text-[#c9a66b] mb-2">API Key Configuration</h3>
+                    <p className="text-sm text-[#888] mb-4">
                       For self-hosted deployments, you can provide your own Anthropic API key.
                       Leave blank to use the default server-side key.
                     </p>
@@ -225,12 +225,12 @@ export default function SettingsPage() {
                   </div>
 
                   <div className="space-y-4">
-                    <h3 className="font-medium text-text-primary">AI Features</h3>
+                    <h3 className="font-light text-[#fafafa]">AI Features</h3>
 
-                    <div className="flex items-center justify-between py-3 border-b border-slate/20">
+                    <div className="flex items-center justify-between py-3 border-b border-[#1a1a1a]">
                       <div>
-                        <p className="font-medium text-text-primary">AI Scenario Generation</p>
-                        <p className="text-sm text-text-secondary">
+                        <p className="font-light text-[#fafafa]">AI Scenario Generation</p>
+                        <p className="text-sm text-[#888]">
                           Use AI to generate intelligent, tailored development scenarios
                         </p>
                       </div>
@@ -242,10 +242,10 @@ export default function SettingsPage() {
                       />
                     </div>
 
-                    <div className="flex items-center justify-between py-3 border-b border-slate/20">
+                    <div className="flex items-center justify-between py-3 border-b border-[#1a1a1a]">
                       <div>
-                        <p className="font-medium text-text-primary">AI Narratives</p>
-                        <p className="text-sm text-text-secondary">
+                        <p className="font-light text-[#fafafa]">AI Narratives</p>
+                        <p className="text-sm text-[#888]">
                           Generate professional written content for reports
                         </p>
                       </div>
@@ -259,8 +259,8 @@ export default function SettingsPage() {
 
                     <div className="flex items-center justify-between py-3">
                       <div>
-                        <p className="font-medium text-text-primary">AI Input Validation</p>
-                        <p className="text-sm text-text-secondary">
+                        <p className="font-light text-[#fafafa]">AI Input Validation</p>
+                        <p className="text-sm text-[#888]">
                           Get AI-powered warnings about potential issues in your inputs
                         </p>
                       </div>
@@ -279,15 +279,15 @@ export default function SettingsPage() {
             {/* Notifications Tab */}
             {activeTab === 'notifications' && (
               <Card variant="elevated" padding="lg">
-                <h2 className="text-lg font-semibold text-text-primary mb-6">
+                <h2 className="text-lg font-light text-[#fafafa] mb-6">
                   Notification Preferences
                 </h2>
 
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between py-3 border-b border-slate/20">
+                  <div className="flex items-center justify-between py-3 border-b border-[#1a1a1a]">
                     <div>
-                      <p className="font-medium text-text-primary">Email Reports</p>
-                      <p className="text-sm text-text-secondary">
+                      <p className="font-light text-[#fafafa]">Email Reports</p>
+                      <p className="text-sm text-[#888]">
                         Receive PDF reports via email when analysis is complete
                       </p>
                     </div>
@@ -299,10 +299,10 @@ export default function SettingsPage() {
                     />
                   </div>
 
-                  <div className="flex items-center justify-between py-3 border-b border-slate/20">
+                  <div className="flex items-center justify-between py-3 border-b border-[#1a1a1a]">
                     <div>
-                      <p className="font-medium text-text-primary">Project Updates</p>
-                      <p className="text-sm text-text-secondary">
+                      <p className="font-light text-[#fafafa]">Project Updates</p>
+                      <p className="text-sm text-[#888]">
                         Get notified when collaborators update shared projects
                       </p>
                     </div>
@@ -319,8 +319,8 @@ export default function SettingsPage() {
 
                   <div className="flex items-center justify-between py-3">
                     <div>
-                      <p className="font-medium text-text-primary">Market Alerts</p>
-                      <p className="text-sm text-text-secondary">
+                      <p className="font-light text-[#fafafa]">Market Alerts</p>
+                      <p className="text-sm text-[#888]">
                         Receive alerts about market changes affecting your properties
                       </p>
                     </div>
@@ -338,33 +338,33 @@ export default function SettingsPage() {
             {/* Appearance Tab */}
             {activeTab === 'appearance' && (
               <Card variant="elevated" padding="lg">
-                <h2 className="text-lg font-semibold text-text-primary mb-6">
+                <h2 className="text-lg font-light text-[#fafafa] mb-6">
                   Appearance Settings
                 </h2>
 
                 <div className="space-y-6">
                   <div>
-                    <h3 className="font-medium text-text-primary mb-3">Theme</h3>
+                    <h3 className="font-light text-[#fafafa] mb-3">Theme</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                      <button className="p-3 sm:p-4 rounded-card bg-navy border-2 border-gold flex flex-row sm:flex-col items-center gap-3 sm:gap-2">
-                        <div className="w-8 h-8 rounded bg-charcoal shrink-0" />
-                        <span className="text-sm text-gold">Dark (Default)</span>
+                      <button className="p-3 sm:p-4 rounded-card bg-[#0a0a0a] border-2 border-[#c9a66b] flex flex-row sm:flex-col items-center gap-3 sm:gap-2">
+                        <div className="w-8 h-8 rounded bg-[#1a1a1a] shrink-0" />
+                        <span className="text-sm text-[#c9a66b]">Dark (Default)</span>
                       </button>
-                      <button className="p-3 sm:p-4 rounded-card bg-charcoal border border-slate/30 flex flex-row sm:flex-col items-center gap-3 sm:gap-2 opacity-50 cursor-not-allowed">
+                      <button className="p-3 sm:p-4 rounded-card bg-[#1a1a1a] border border-[#222] flex flex-row sm:flex-col items-center gap-3 sm:gap-2 opacity-50 cursor-not-allowed">
                         <div className="w-8 h-8 rounded bg-white shrink-0" />
-                        <span className="text-sm text-text-secondary">Light (Coming Soon)</span>
+                        <span className="text-sm text-[#888]">Light (Coming Soon)</span>
                       </button>
-                      <button className="p-3 sm:p-4 rounded-card bg-charcoal border border-slate/30 flex flex-row sm:flex-col items-center gap-3 sm:gap-2 opacity-50 cursor-not-allowed">
+                      <button className="p-3 sm:p-4 rounded-card bg-[#1a1a1a] border border-[#222] flex flex-row sm:flex-col items-center gap-3 sm:gap-2 opacity-50 cursor-not-allowed">
                         <div className="w-8 h-8 rounded bg-gradient-to-b from-charcoal to-white shrink-0" />
-                        <span className="text-sm text-text-secondary">System (Coming Soon)</span>
+                        <span className="text-sm text-[#888]">System (Coming Soon)</span>
                       </button>
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="font-medium text-text-primary mb-3">Accent Colour</h3>
+                    <h3 className="font-light text-[#fafafa] mb-3">Accent Colour</h3>
                     <div className="flex gap-3">
-                      <button className="w-10 h-10 rounded-full bg-gold ring-2 ring-gold ring-offset-2 ring-offset-charcoal" />
+                      <button className="w-10 h-10 rounded-full bg-[#c9a66b] ring-2 ring-[#c9a66b] ring-offset-2 ring-offset-[#0f0f0f]" />
                       <button className="w-10 h-10 rounded-full bg-blue-500 opacity-50 cursor-not-allowed" />
                       <button className="w-10 h-10 rounded-full bg-green-500 opacity-50 cursor-not-allowed" />
                       <button className="w-10 h-10 rounded-full bg-purple-500 opacity-50 cursor-not-allowed" />
