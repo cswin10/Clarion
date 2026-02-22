@@ -90,7 +90,7 @@ export function CostsForm({ initialData, onSave, propertySize = 1000, propertyTy
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Current Financials */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Current Financials
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -145,7 +145,7 @@ export function CostsForm({ initialData, onSave, propertySize = 1000, propertyTy
 
       {/* Refurbishment Costs */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Refurbishment Cost Estimates
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -187,7 +187,7 @@ export function CostsForm({ initialData, onSave, propertySize = 1000, propertyTy
 
       {/* Market Context */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Market Context
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

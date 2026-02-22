@@ -90,20 +90,20 @@ export function ChatPanel({ context }: Props) {
       <Card variant="elevated" className="overflow-hidden">
         <button
           onClick={() => setIsExpanded(true)}
-          className="w-full flex items-center justify-between p-6 hover:bg-charcoal/50 transition-colors"
+          className="w-full flex items-center justify-between p-6 hover:bg-[#1a1a1a]/50 transition-colors"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-gold" />
+            <div className="w-10 h-10 rounded-full bg-[#c9a66b]/10 flex items-center justify-center">
+              <Sparkles className="w-5 h-5 text-[#c9a66b]" />
             </div>
             <div className="text-left">
-              <h3 className="font-semibold text-text-primary">Ask Clarion</h3>
-              <p className="text-sm text-text-secondary">
+              <h3 className="font-light text-[#fafafa]">Ask Clarion</h3>
+              <p className="text-sm text-[#888]">
                 Ask questions about your analysis
               </p>
             </div>
           </div>
-          <MessageCircle className="w-5 h-5 text-gold" />
+          <MessageCircle className="w-5 h-5 text-[#c9a66b]" />
         </button>
       </Card>
     );
@@ -112,21 +112,21 @@ export function ChatPanel({ context }: Props) {
   return (
     <Card variant="elevated" className="overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate/20">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-[#1a1a1a]">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center">
-            <Sparkles className="w-4 h-4 text-gold" />
+          <div className="w-8 h-8 rounded-full bg-[#c9a66b]/10 flex items-center justify-center">
+            <Sparkles className="w-4 h-4 text-[#c9a66b]" />
           </div>
           <div>
-            <h3 className="font-semibold text-text-primary">Ask Clarion</h3>
-            <p className="text-xs text-text-secondary">
+            <h3 className="font-light text-[#fafafa]">Ask Clarion</h3>
+            <p className="text-xs text-[#888]">
               AI-powered analysis assistant
             </p>
           </div>
         </div>
         <button
           onClick={() => setIsExpanded(false)}
-          className="text-text-muted hover:text-text-secondary transition-colors text-sm"
+          className="text-[#555] hover:text-[#888] transition-colors text-sm"
         >
           Minimize
         </button>
@@ -136,13 +136,13 @@ export function ChatPanel({ context }: Props) {
       <div className="h-80 overflow-y-auto p-6 space-y-4 scrollbar-hide">
         {messages.length === 0 && (
           <div className="text-center py-4">
-            <p className="text-text-secondary mb-4">Try asking:</p>
+            <p className="text-[#888] mb-4">Try asking:</p>
             <div className="flex flex-wrap gap-2 justify-center">
               {SUGGESTED_QUESTIONS.map((suggestion) => (
                 <button
                   key={suggestion}
                   onClick={() => handleSend(suggestion)}
-                  className="px-3 py-2 rounded-button bg-charcoal hover:bg-slate/50 transition-colors text-sm text-text-secondary hover:text-text-primary"
+                  className="px-3 py-2 rounded-full bg-[#0f0f0f] hover:bg-[#444]/50 transition-colors text-sm text-[#888] hover:text-white"
                 >
                   {suggestion}
                 </button>
@@ -159,10 +159,10 @@ export function ChatPanel({ context }: Props) {
             }`}
           >
             <div
-              className={`max-w-[85%] rounded-card px-4 py-3 ${
+              className={`max-w-[85%] rounded-2xl px-4 py-3 ${
                 message.role === 'user'
-                  ? 'bg-gold text-navy'
-                  : 'bg-charcoal text-text-primary'
+                  ? 'bg-[#c9a66b] text-[#0a0a0a]'
+                  : 'bg-[#0f0f0f] text-[#fafafa]'
               }`}
             >
               <p className="text-sm whitespace-pre-wrap">{message.content}</p>
@@ -172,15 +172,15 @@ export function ChatPanel({ context }: Props) {
 
         {isLoading && (
           <div className="flex justify-start">
-            <div className="bg-charcoal rounded-card px-4 py-3">
+            <div className="bg-[#0f0f0f] rounded-2xl px-4 py-3">
               <div className="flex gap-1.5">
-                <span className="w-2 h-2 bg-gold rounded-full animate-bounce" />
+                <span className="w-2 h-2 bg-[#c9a66b] rounded-full animate-bounce" />
                 <span
-                  className="w-2 h-2 bg-gold rounded-full animate-bounce"
+                  className="w-2 h-2 bg-[#c9a66b] rounded-full animate-bounce"
                   style={{ animationDelay: '0.1s' }}
                 />
                 <span
-                  className="w-2 h-2 bg-gold rounded-full animate-bounce"
+                  className="w-2 h-2 bg-[#c9a66b] rounded-full animate-bounce"
                   style={{ animationDelay: '0.2s' }}
                 />
               </div>
@@ -192,7 +192,7 @@ export function ChatPanel({ context }: Props) {
       </div>
 
       {/* Input */}
-      <div className="px-6 py-4 border-t border-slate/20">
+      <div className="px-6 py-4 border-t border-[#1a1a1a]">
         <div className="flex gap-3">
           <input
             type="text"
@@ -201,7 +201,7 @@ export function ChatPanel({ context }: Props) {
             onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
             placeholder="Ask a question..."
             disabled={isLoading}
-            className="flex-1 bg-charcoal border border-slate/30 rounded-button px-4 py-2.5 text-text-primary placeholder-text-muted focus:outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20 transition-all disabled:opacity-50"
+            className="flex-1 bg-[#0f0f0f] border border-[#222] rounded-full px-4 py-2.5 text-[#fafafa] placeholder-[#555] focus:outline-none focus:border-[#c9a66b]/50 focus:ring-2 focus:ring-[#c9a66b]/20 transition-all disabled:opacity-50"
           />
           <Button
             onClick={() => handleSend()}

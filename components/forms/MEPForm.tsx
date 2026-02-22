@@ -135,7 +135,7 @@ export function MEPForm({ initialData, onSave }: Props) {
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Electrical */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Electrical Systems
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -170,7 +170,7 @@ export function MEPForm({ initialData, onSave }: Props) {
 
       {/* Mechanical */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Mechanical Systems
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -211,7 +211,7 @@ export function MEPForm({ initialData, onSave }: Props) {
 
       {/* Plumbing */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Plumbing
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -236,7 +236,7 @@ export function MEPForm({ initialData, onSave }: Props) {
 
       {/* Lifts */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Lifts
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -270,7 +270,7 @@ export function MEPForm({ initialData, onSave }: Props) {
 
       {/* Fire & Life Safety */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Fire & Life Safety
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

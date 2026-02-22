@@ -17,10 +17,10 @@ interface Props {
 export function ValidationWarnings({ warnings, isLoading }: Props) {
   if (isLoading) {
     return (
-      <div className="mt-6 p-4 rounded-card bg-charcoal border border-slate/20">
+      <div className="mt-6 p-4 rounded-2xl bg-[#0f0f0f] border border-[#1a1a1a]">
         <div className="flex items-center gap-3">
-          <div className="w-5 h-5 border-2 border-gold/30 border-t-gold rounded-full animate-spin" />
-          <span className="text-sm text-text-secondary">AI reviewing inputs...</span>
+          <div className="w-5 h-5 border-2 border-[#c9a66b]/30 border-t-[#c9a66b] rounded-full animate-spin" />
+          <span className="text-sm text-[#888]">AI reviewing inputs...</span>
         </div>
       </div>
     );
@@ -35,7 +35,7 @@ export function ValidationWarnings({ warnings, isLoading }: Props) {
       case 'warning':
         return 'bg-warning/10 border-warning/30 text-warning';
       default:
-        return 'bg-gold/10 border-gold/30 text-gold';
+        return 'bg-[#c9a66b]/10 border-[#c9a66b]/30 text-[#c9a66b]';
     }
   };
 
@@ -53,28 +53,28 @@ export function ValidationWarnings({ warnings, isLoading }: Props) {
   return (
     <div className="mt-6 space-y-3">
       <div className="flex items-center gap-2">
-        <Lightbulb className="w-4 h-4 text-gold" />
-        <h4 className="text-sm font-medium text-text-secondary">AI Review</h4>
+        <Lightbulb className="w-4 h-4 text-[#c9a66b]" />
+        <h4 className="text-sm font-medium text-[#888]">AI Review</h4>
       </div>
       {warnings.map((warning, index) => (
         <div
           key={index}
-          className={`p-4 rounded-card border ${getSeverityStyles(warning.severity)}`}
+          className={`p-4 rounded-2xl border ${getSeverityStyles(warning.severity)}`}
         >
           <div className="flex items-start gap-3">
             <span className="mt-0.5 shrink-0">
               {getSeverityIcon(warning.severity)}
             </span>
             <div className="flex-1">
-              <p className="text-sm font-medium text-text-primary">
+              <p className="text-sm font-medium text-[#fafafa]">
                 {warning.message}
               </p>
               {warning.suggestion && (
-                <p className="text-sm text-text-secondary mt-1">
+                <p className="text-sm text-[#888] mt-1">
                   Suggestion: {warning.suggestion}
                 </p>
               )}
-              <p className="text-xs text-text-muted mt-1">
+              <p className="text-xs text-[#555] mt-1">
                 Field: {warning.field}
               </p>
             </div>

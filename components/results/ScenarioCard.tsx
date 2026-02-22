@@ -16,7 +16,7 @@ export function ScenarioCard({ scenario, isRecommended = false }: Props) {
     <Card
       variant={isRecommended ? 'gold' : 'elevated'}
       padding="lg"
-      className={`relative ${isRecommended ? 'ring-2 ring-gold shadow-gold-strong' : ''}`}
+      className={`relative ${isRecommended ? 'ring-2 ring-[#c9a66b] shadow-gold-strong' : ''}`}
     >
       {isRecommended && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -29,46 +29,46 @@ export function ScenarioCard({ scenario, isRecommended = false }: Props) {
       {/* Header */}
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-2">
-          <span className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold font-bold text-lg">
+          <span className="w-10 h-10 rounded-full bg-[#c9a66b]/10 flex items-center justify-center text-[#c9a66b] font-light text-lg">
             {scenario.id}
           </span>
           <div>
-            <h3 className="text-lg font-semibold text-text-primary">
+            <h3 className="text-lg font-light text-[#fafafa]">
               {scenario.name}
             </h3>
           </div>
         </div>
-        <p className="text-sm text-text-secondary mt-2">
+        <p className="text-sm text-[#888] mt-2">
           {scenario.description}
         </p>
       </div>
 
       {/* Key Metrics */}
       <div className="space-y-4 mb-6">
-        <div className="flex justify-between items-center py-2 border-b border-slate/20">
-          <span className="text-text-secondary">Capital Required</span>
-          <span className="text-text-primary font-semibold">
+        <div className="flex justify-between items-center py-2 border-b border-[#1a1a1a]">
+          <span className="text-[#888]">Capital Required</span>
+          <span className="text-[#fafafa] font-light">
             {formatCurrency(scenario.capitalRequired)}
           </span>
         </div>
-        <div className="flex justify-between items-center py-2 border-b border-slate/20">
-          <span className="text-text-secondary">Annual Income</span>
-          <span className="text-text-primary font-semibold">
+        <div className="flex justify-between items-center py-2 border-b border-[#1a1a1a]">
+          <span className="text-[#888]">Annual Income</span>
+          <span className="text-[#fafafa] font-light">
             {formatCurrency(scenario.projectedAnnualIncome)}
           </span>
         </div>
-        <div className="flex justify-between items-center py-2 border-b border-slate/20">
-          <span className="text-text-secondary">Net Yield</span>
-          <span className="text-success font-semibold">
+        <div className="flex justify-between items-center py-2 border-b border-[#1a1a1a]">
+          <span className="text-[#888]">Net Yield</span>
+          <span className="text-success font-light">
             {formatPercentage(scenario.netYield)}
           </span>
         </div>
-        <div className="flex justify-between items-center py-2 border-b border-slate/20">
-          <span className="text-text-secondary flex items-center gap-1">
+        <div className="flex justify-between items-center py-2 border-b border-[#1a1a1a]">
+          <span className="text-[#888] flex items-center gap-1">
             <TrendingUp className="w-4 h-4" />
             IRR (10-year)
           </span>
-          <span className="text-gold font-bold text-lg">
+          <span className="text-[#c9a66b] font-light text-lg">
             {formatPercentage(scenario.irr)}
           </span>
         </div>
@@ -82,32 +82,32 @@ export function ScenarioCard({ scenario, isRecommended = false }: Props) {
       </div>
 
       {/* Timeline & Complexity */}
-      <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate/20">
+      <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#1a1a1a]">
         <div>
-          <div className="flex items-center gap-1 text-text-muted text-xs mb-1">
+          <div className="flex items-center gap-1 text-[#555] text-xs mb-1">
             <Clock className="w-3 h-3" />
             Timeline
           </div>
-          <span className="text-text-primary font-medium">
+          <span className="text-[#fafafa] font-medium">
             {scenario.timeline} months
           </span>
         </div>
         <div>
-          <div className="flex items-center gap-1 text-text-muted text-xs mb-1">
+          <div className="flex items-center gap-1 text-[#555] text-xs mb-1">
             <AlertTriangle className="w-3 h-3" />
             Complexity
           </div>
-          <span className="text-text-primary font-medium">
+          <span className="text-[#fafafa] font-medium">
             {scenario.complexityRating}
           </span>
         </div>
       </div>
 
       {/* Payback */}
-      <div className="mt-4 pt-4 border-t border-slate/20">
+      <div className="mt-4 pt-4 border-t border-[#1a1a1a]">
         <div className="flex justify-between items-center">
-          <span className="text-text-secondary text-sm">Payback Period</span>
-          <span className="text-text-primary font-medium">
+          <span className="text-[#888] text-sm">Payback Period</span>
+          <span className="text-[#fafafa] font-medium">
             {scenario.paybackPeriod.toFixed(1)} years
           </span>
         </div>
@@ -121,7 +121,7 @@ export function ScenarioCard({ scenario, isRecommended = false }: Props) {
               scenario.meesCompliant ? 'bg-success' : 'bg-danger'
             }`}
           />
-          <span className="text-sm text-text-secondary">
+          <span className="text-sm text-[#888]">
             {scenario.meesCompliant ? 'MEES Compliant' : 'MEES Non-Compliant'}
           </span>
         </div>

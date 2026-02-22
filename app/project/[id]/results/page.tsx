@@ -300,8 +300,8 @@ export default function ResultsPage() {
 
   if (isLoading || !project) {
     return (
-      <div className="min-h-screen bg-navy flex items-center justify-center">
-        <div className="animate-pulse text-gold text-xl">Loading...</div>
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#c9a66b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -319,10 +319,10 @@ export default function ResultsPage() {
     return (
       <PageWrapper>
         <div className="text-center py-16">
-          <h2 className="text-xl font-semibold text-text-primary mb-4">
+          <h2 className="text-xl font-light text-[#fafafa] mb-4">
             Results Not Available
           </h2>
-          <p className="text-text-secondary mb-8">
+          <p className="text-[#888] mb-8">
             Please complete all input sections before generating results.
           </p>
           <Link href={`/project/${projectId}`}>
@@ -369,22 +369,22 @@ export default function ResultsPage() {
           <div>
             <Link
               href={`/project/${projectId}`}
-              className="inline-flex items-center gap-2 text-text-secondary hover:text-gold transition-colors mb-4"
+              className="inline-flex items-center gap-2 text-[#888] hover:text-[#c9a66b] transition-colors mb-4"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Project</span>
             </Link>
 
             <div className="flex items-center gap-3 sm:gap-4 mb-2">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-card bg-gold/10 flex items-center justify-center shrink-0">
-                <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-gold" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#c9a66b]/10 flex items-center justify-center shrink-0">
+                <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#c9a66b]" />
               </div>
               <div className="min-w-0">
-                <h1 className="text-xl sm:text-2xl font-bold text-text-primary tracking-heading truncate">
+                <h1 className="text-xl sm:text-2xl font-light text-[#fafafa] tracking-tight truncate">
                   {project.name}
                 </h1>
                 <div className="flex items-center gap-3 mt-1">
-                  <div className="flex items-center gap-1 text-text-secondary text-xs sm:text-sm">
+                  <div className="flex items-center gap-1 text-[#888] text-xs sm:text-sm">
                     <MapPin className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
                     <span className="truncate">{project.address}, {project.city}</span>
                   </div>
@@ -424,20 +424,20 @@ export default function ResultsPage() {
         </div>
 
         {/* Meta Info */}
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-text-secondary mb-6 lg:mb-8">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-[#888] mb-6 lg:mb-8">
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4" />
             <span>Generated on {formatDate(results.generatedAt)}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-gold" />
+            <Sparkles className="w-4 h-4 text-[#c9a66b]" />
             <span>AI-Enhanced Analysis</span>
           </div>
         </div>
 
         {/* Executive Summary */}
         <section className="mb-12">
-          <h2 className="text-lg font-semibold text-text-primary mb-4">
+          <h2 className="text-lg font-light text-[#fafafa] mb-4">
             Executive Summary
           </h2>
           <RecommendationPanel results={results} />
@@ -445,7 +445,7 @@ export default function ResultsPage() {
 
         {/* Scenario Comparison */}
         <section className="mb-12">
-          <h2 className="text-lg font-semibold text-text-primary mb-4">
+          <h2 className="text-lg font-light text-[#fafafa] mb-4">
             Scenario Comparison
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -466,7 +466,7 @@ export default function ResultsPage() {
 
         {/* Detailed Scorecard */}
         <section className="mb-8 lg:mb-12">
-          <h2 className="text-base sm:text-lg font-semibold text-text-primary mb-4">
+          <h2 className="text-base sm:text-lg font-light text-[#fafafa] mb-4">
             Detailed Scorecard
           </h2>
           <Scorecard results={results} />
@@ -474,7 +474,7 @@ export default function ResultsPage() {
 
         {/* Financial Charts */}
         <section className="mb-8 lg:mb-12">
-          <h2 className="text-base sm:text-lg font-semibold text-text-primary mb-4">
+          <h2 className="text-base sm:text-lg font-light text-[#fafafa] mb-4">
             Financial Analysis
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
@@ -501,20 +501,20 @@ export default function ResultsPage() {
 
         {/* AI Chat Assistant */}
         <section className="mb-8 lg:mb-12">
-          <h2 className="text-base sm:text-lg font-semibold text-text-primary mb-4">
+          <h2 className="text-base sm:text-lg font-light text-[#fafafa] mb-4">
             Ask Questions
           </h2>
           <ChatPanel context={chatContext} />
         </section>
 
         {/* Export Section */}
-        <section className="border-t border-slate/20 pt-6 sm:pt-8">
+        <section className="border-t border-[#1a1a1a] pt-6 sm:pt-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h3 className="text-base sm:text-lg font-semibold text-text-primary">
+              <h3 className="text-base sm:text-lg font-light text-[#fafafa]">
                 Export Report
               </h3>
-              <p className="text-text-secondary text-xs sm:text-sm mt-1">
+              <p className="text-[#888] text-xs sm:text-sm mt-1">
                 Download a comprehensive PDF report for stakeholders and investors.
               </p>
             </div>

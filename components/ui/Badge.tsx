@@ -12,12 +12,12 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-slate/50 text-text-secondary',
+  default: 'bg-[#1a1a1a] text-[#888]',
   success: 'bg-success/20 text-success',
   warning: 'bg-warning/20 text-warning',
   danger: 'bg-danger/20 text-danger',
-  gold: 'bg-gold/20 text-gold',
-  outline: 'bg-transparent border border-slate/50 text-text-secondary',
+  gold: 'bg-[#c9a66b]/20 text-[#c9a66b]',
+  outline: 'bg-transparent border border-[#333] text-[#888]',
 };
 
 const sizeStyles: Record<BadgeSize, string> = {

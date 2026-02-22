@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FolderKanban, GitCompareArrows, Settings, LogOut, User, Menu, X } from 'lucide-react';
+import { FolderKanban, GitCompareArrows, Settings, LogOut, User, Menu, X, Building2 } from 'lucide-react';
 import { useApp } from '@/lib/store';
 
 interface NavItem {
@@ -57,27 +57,23 @@ export function Sidebar() {
     <>
       {/* Logo */}
       <div className="p-6 flex items-center justify-between">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="relative">
-            <span className="text-2xl font-bold text-text-primary tracking-heading">
-              Clarion
-            </span>
-            <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-gold to-transparent" />
+        <Link href="/dashboard" className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded bg-[#c9a66b]/10 flex items-center justify-center">
+            <Building2 className="w-4 h-4 text-[#c9a66b]" />
           </div>
+          <span className="text-lg tracking-[0.15em] font-light text-text-primary">CLARION</span>
         </Link>
         {/* Mobile close button */}
         <button
           onClick={() => setIsMobileOpen(false)}
-          className="lg:hidden p-2 rounded-button hover:bg-navy text-text-secondary"
+          className="lg:hidden p-2 rounded-button hover:bg-[#1a1a1a] text-text-secondary"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Slanted divider */}
-      <div className="relative h-6 mx-4 mb-4">
-        <div className="absolute inset-0 bg-slate/10 skew-y-[-2deg]" />
-      </div>
+      {/* Divider */}
+      <div className="mx-6 h-px bg-[#1a1a1a] mb-4" />
 
       {/* Navigation */}
       <nav className="flex-1 px-4">
@@ -90,11 +86,11 @@ export function Sidebar() {
               <li key={item.href}>
                 {isDisabled ? (
                   <div
-                    className="flex items-center gap-3 px-4 py-3 rounded-button text-text-muted cursor-not-allowed"
+                    className="flex items-center gap-3 px-4 py-3 rounded-button text-[#555] cursor-not-allowed"
                   >
                     {item.icon}
-                    <span className="text-sm font-medium">{item.label}</span>
-                    <span className="ml-auto text-xs bg-slate/50 px-2 py-0.5 rounded">
+                    <span className="text-sm font-light">{item.label}</span>
+                    <span className="ml-auto text-xs bg-[#1a1a1a] px-2 py-0.5 rounded">
                       Soon
                     </span>
                   </div>
@@ -106,15 +102,15 @@ export function Sidebar() {
                       transition-all duration-200
                       ${
                         isActive
-                          ? 'bg-gold/10 text-gold'
-                          : 'text-text-secondary hover:bg-navy hover:text-text-primary'
+                          ? 'bg-[#c9a66b]/10 text-[#c9a66b]'
+                          : 'text-[#888] hover:bg-[#1a1a1a] hover:text-white'
                       }
                     `}
                   >
-                    <span className={isActive ? 'text-gold' : ''}>
+                    <span className={isActive ? 'text-[#c9a66b]' : ''}>
                       {item.icon}
                     </span>
-                    <span className="text-sm font-medium">{item.label}</span>
+                    <span className="text-sm font-light">{item.label}</span>
                   </Link>
                 )}
               </li>
@@ -123,28 +119,26 @@ export function Sidebar() {
         </ul>
       </nav>
 
-      {/* Slanted divider */}
-      <div className="relative h-6 mx-4 my-4">
-        <div className="absolute inset-0 bg-slate/10 skew-y-[2deg]" />
-      </div>
+      {/* Divider */}
+      <div className="mx-6 h-px bg-[#1a1a1a] my-4" />
 
       {/* User section */}
-      <div className="p-4 border-t border-slate/20">
+      <div className="p-4">
         <div className="flex items-center gap-3 px-2">
-          <div className="w-10 h-10 rounded-full bg-slate flex items-center justify-center">
-            <User className="w-5 h-5 text-text-secondary" />
+          <div className="w-10 h-10 rounded-full bg-[#1a1a1a] flex items-center justify-center">
+            <User className="w-5 h-5 text-[#666]" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-text-primary truncate">
+            <p className="text-sm font-light text-text-primary truncate">
               {user?.name || 'User'}
             </p>
-            <p className="text-xs text-text-secondary truncate">
+            <p className="text-xs text-[#666] truncate">
               {user?.email || 'user@example.com'}
             </p>
           </div>
           <button
             onClick={logout}
-            className="p-2 rounded-button hover:bg-navy text-text-secondary hover:text-danger transition-colors"
+            className="p-2 rounded-button hover:bg-[#1a1a1a] text-[#666] hover:text-danger transition-colors"
             title="Logout"
           >
             <LogOut className="w-4 h-4" />
@@ -159,7 +153,7 @@ export function Sidebar() {
       {/* Mobile hamburger button */}
       <button
         onClick={() => setIsMobileOpen(true)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-button bg-charcoal border border-slate/20 text-text-primary"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-button bg-[#0f0f0f] border border-[#1a1a1a] text-text-primary"
       >
         <Menu className="w-6 h-6" />
       </button>
@@ -173,14 +167,14 @@ export function Sidebar() {
       )}
 
       {/* Desktop sidebar - always visible */}
-      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[280px] bg-charcoal border-r border-slate/20 flex-col z-40">
+      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[280px] bg-[#0a0a0a] border-r border-[#1a1a1a] flex-col z-40">
         {sidebarContent}
       </aside>
 
       {/* Mobile sidebar - slide in */}
       <aside
         className={`
-          lg:hidden fixed left-0 top-0 h-screen w-[280px] bg-charcoal border-r border-slate/20 flex flex-col z-50
+          lg:hidden fixed left-0 top-0 h-screen w-[280px] bg-[#0a0a0a] border-r border-[#1a1a1a] flex flex-col z-50
           transform transition-transform duration-300 ease-in-out
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'}
         `}

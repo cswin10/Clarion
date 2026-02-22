@@ -24,8 +24,8 @@ export default function DashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-navy flex items-center justify-center">
-        <div className="animate-pulse text-gold text-xl">Loading...</div>
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#c9a66b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -65,16 +65,15 @@ export default function DashboardPage() {
       />
 
       {projects.length === 0 ? (
-        // Empty State
         <Card variant="bordered" className="mt-12 text-center py-16">
           <div className="flex flex-col items-center">
-            <div className="w-20 h-20 rounded-full bg-charcoal flex items-center justify-center mb-6">
-              <FolderOpen className="w-10 h-10 text-text-muted" />
+            <div className="w-20 h-20 rounded-full bg-[#1a1a1a] flex items-center justify-center mb-6">
+              <FolderOpen className="w-10 h-10 text-[#555]" />
             </div>
-            <h3 className="text-xl font-semibold text-text-primary mb-2">
+            <h3 className="text-xl font-light text-[#fafafa] mb-2">
               No projects yet
             </h3>
-            <p className="text-text-secondary mb-8 max-w-md">
+            <p className="text-[#888] mb-8 max-w-md font-light">
               Create your first project to start analysing property investments and generating feasibility reports.
             </p>
             <Link href="/project/new">
@@ -85,7 +84,6 @@ export default function DashboardPage() {
           </div>
         </Card>
       ) : (
-        // Project Grid
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mt-8">
           {projects.map((project) => {
             const completedSections = getCompletedSections(project);
@@ -94,17 +92,17 @@ export default function DashboardPage() {
             return (
               <Link key={project.id} href={`/project/${project.id}`}>
                 <Card
-                  variant="elevated"
+                  variant="bordered"
                   hover
                   className="h-full group"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-card bg-gold/10 flex items-center justify-center">
-                        <Building2 className="w-5 h-5 text-gold" />
+                      <div className="w-10 h-10 rounded-xl bg-[#c9a66b]/10 flex items-center justify-center">
+                        <Building2 className="w-5 h-5 text-[#c9a66b]" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-text-primary group-hover:text-gold transition-colors">
+                        <h3 className="font-light text-[#fafafa] group-hover:text-[#c9a66b] transition-colors">
                           {project.name}
                         </h3>
                         <Badge variant="outline" size="sm">
@@ -112,23 +110,23 @@ export default function DashboardPage() {
                         </Badge>
                       </div>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-text-muted group-hover:text-gold transition-colors" />
+                    <ChevronRight className="w-5 h-5 text-[#555] group-hover:text-[#c9a66b] transition-colors" />
                   </div>
 
                   <div className="space-y-3 mb-4">
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
-                      <MapPin className="w-4 h-4 text-text-muted" />
+                    <div className="flex items-center gap-2 text-sm text-[#888]">
+                      <MapPin className="w-4 h-4 text-[#555]" />
                       <span className="truncate">{project.address}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
-                      <Calendar className="w-4 h-4 text-text-muted" />
+                    <div className="flex items-center gap-2 text-sm text-[#888]">
+                      <Calendar className="w-4 h-4 text-[#555]" />
                       <span>Updated {formatDate(project.updatedAt)}</span>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate/20">
+                  <div className="pt-4 border-t border-[#1a1a1a]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-text-secondary">
+                      <span className="text-sm text-[#888]">
                         {completedSections}/5 sections complete
                       </span>
                       <StatusBadge status={project.status} />
@@ -137,9 +135,9 @@ export default function DashboardPage() {
                   </div>
 
                   {project.results && (
-                    <div className="mt-4 pt-4 border-t border-slate/20">
+                    <div className="mt-4 pt-4 border-t border-[#1a1a1a]">
                       <div className="flex items-center justify-between">
-                        <span className="text-sm text-text-secondary">Recommendation</span>
+                        <span className="text-sm text-[#888]">Recommendation</span>
                         <Badge
                           variant={
                             project.results.recommendation === 'Proceed'

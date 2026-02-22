@@ -89,7 +89,7 @@ export function BuildingConditionForm({ initialData, onSave }: Props) {
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Structural Assessment */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Structural Assessment
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -130,7 +130,7 @@ export function BuildingConditionForm({ initialData, onSave }: Props) {
 
       {/* Interior Assessment */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Interior Assessment
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -174,7 +174,7 @@ export function BuildingConditionForm({ initialData, onSave }: Props) {
 
       {/* Age & Maintenance */}
       <Card variant="bordered" padding="lg">
-        <h3 className="text-lg font-semibold text-text-primary mb-6">
+        <h3 className="text-lg font-light text-[#fafafa] mb-6">
           Age & Maintenance
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

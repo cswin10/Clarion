@@ -1,34 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Premium Clarion Design System */
-  --surface-primary: #080C15;
-  --surface-secondary: #0D1321;
-  --surface-tertiary: #141B2D;
+  /* Premium Clarion Design System — pure black/gray palette */
+  --surface-primary: #0a0a0a;
+  --surface-secondary: #111111;
+  --surface-tertiary: #1a1a1a;
 
   /* Legacy compatibility */
-  --navy: #080C15;
-  --charcoal: #141B2D;
-  --slate: #334155;
+  --navy: #0a0a0a;
+  --charcoal: #0f0f0f;
+  --slate: #333333;
 
   /* Premium accent colors */
-  --accent: #C8AA6E;
-  --accent-warm: #B89B5D;
-  --accent-light: #E5D4A8;
-  --accent-muted: #8B7355;
+  --accent: #c9a66b;
+  --accent-warm: #b89b5d;
+  --accent-light: #e5d4a8;
+  --accent-muted: #8b7355;
 
   /* Legacy gold mapping */
-  --gold: #C8AA6E;
-  --gold-dark: #8B7355;
+  --gold: #c9a66b;
+  --gold-dark: #8b7355;
 
   /* Text hierarchy */
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-primary: #fafafa;
+  --text-secondary: #888888;
+  --text-muted: #666666;
 
   /* Semantic colors */
   --success: #34D399;
@@ -70,7 +70,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #444444;
 }
 
 /* Input focus states */
@@ -111,12 +111,12 @@ textarea:focus {
 /* Premium glow effects */
 .gold-glow,
 .accent-glow {
-  box-shadow: 0 0 30px rgba(200, 170, 110, 0.2);
+  box-shadow: 0 0 30px rgba(201, 166, 107, 0.2);
 }
 
 .gold-glow-strong,
 .accent-glow-strong {
-  box-shadow: 0 0 40px rgba(200, 170, 110, 0.35);
+  box-shadow: 0 0 40px rgba(201, 166, 107, 0.35);
 }
 
 /* Card hover effect */
@@ -133,7 +133,7 @@ textarea:focus {
 .input-focus-gold:focus,
 .input-focus-accent:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(200, 170, 110, 0.15);
+  box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.15);
 }
 
 /* Button transitions */
@@ -181,8 +181,8 @@ textarea:focus {
     -45deg,
     transparent,
     transparent 10px,
-    rgba(200, 170, 110, 0.03) 10px,
-    rgba(200, 170, 110, 0.03) 20px
+    rgba(201, 166, 107, 0.03) 10px,
+    rgba(201, 166, 107, 0.03) 20px
   );
 }
 
@@ -196,7 +196,7 @@ textarea:focus {
 
 /* Border utilities */
 .border-subtle {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* Tabs underline */
@@ -227,7 +227,7 @@ textarea:focus {
 }
 
 .form-label {
-  @apply block text-sm font-medium text-text-secondary mb-2;
+  @apply block text-sm font-light text-text-secondary mb-2 tracking-wide;
 }
 
 /* Badge styles */
@@ -296,7 +296,7 @@ input[type="number"] {
 
 /* Premium glass effect */
 .glass {
-  background: rgba(13, 19, 33, 0.8);
+  background: rgba(10, 10, 10, 0.8);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }

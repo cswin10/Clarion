@@ -37,7 +37,7 @@ export function CashFlowChart({ data, recommendedScenario }: CashFlowChartProps)
 
   return (
     <Card variant="bordered" padding="lg">
-      <h3 className="text-lg font-semibold text-text-primary mb-6">
+      <h3 className="text-lg font-light text-[#fafafa] mb-6">
         Cumulative Cash Flow Comparison
       </h3>
       <div className="h-80">
@@ -120,7 +120,7 @@ export function RiskReturnChart({ data, recommendedScenario }: RiskReturnChartPr
 
   return (
     <Card variant="bordered" padding="lg">
-      <h3 className="text-lg font-semibold text-text-primary mb-6">
+      <h3 className="text-lg font-light text-[#fafafa] mb-6">
         Risk vs Return Analysis
       </h3>
       <div className="h-80">
@@ -179,7 +179,7 @@ export function RiskReturnChart({ data, recommendedScenario }: RiskReturnChartPr
               className="w-4 h-4 rounded-full"
               style={{ backgroundColor: getColor(entry.scenario) }}
             />
-            <span className="text-sm text-text-secondary">
+            <span className="text-sm text-[#888]">
               Scenario {entry.scenario}
             </span>
           </div>

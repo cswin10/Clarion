@@ -62,14 +62,14 @@ export function RecommendationPanel({ results }: Props) {
         </div>
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
-            <h3 className="text-xl font-semibold text-text-primary">
+            <h3 className="text-xl font-light text-[#fafafa]">
               Recommendation
             </h3>
             <Badge variant={styles.badgeVariant} size="md">
               {recommendation}
             </Badge>
           </div>
-          <p className="text-text-secondary leading-relaxed">
+          <p className="text-[#888] leading-relaxed">
             {recommendationSummary}
           </p>
         </div>
@@ -101,10 +101,10 @@ export function RiskFlags({ flags }: RiskFlagsProps) {
         };
       case 'low':
         return {
-          bg: 'bg-slate/20',
-          border: 'border-slate/30',
+          bg: 'bg-[#333]/20',
+          border: 'border-[#222]',
           icon: Info,
-          iconColor: 'text-text-secondary',
+          iconColor: 'text-[#888]',
         };
     }
   };
@@ -115,7 +115,7 @@ export function RiskFlags({ flags }: RiskFlagsProps) {
 
   return (
     <Card variant="bordered" padding="lg">
-      <h3 className="text-lg font-semibold text-text-primary mb-4">
+      <h3 className="text-lg font-light text-[#fafafa] mb-4">
         Key Risks & Considerations
       </h3>
       <div className="space-y-3">
@@ -126,10 +126,10 @@ export function RiskFlags({ flags }: RiskFlagsProps) {
           return (
             <div
               key={index}
-              className={`flex items-start gap-3 p-3 rounded-button ${styles.bg} border ${styles.border}`}
+              className={`flex items-start gap-3 p-3 rounded-full ${styles.bg} border ${styles.border}`}
             >
               <Icon className={`w-5 h-5 shrink-0 ${styles.iconColor}`} />
-              <p className="text-sm text-text-primary">{flag.message}</p>
+              <p className="text-sm text-[#fafafa]">{flag.message}</p>
             </div>
           );
         })}

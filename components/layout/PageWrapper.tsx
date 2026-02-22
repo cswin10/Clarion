@@ -16,14 +16,14 @@ export function PageWrapper({
 }: PageWrapperProps) {
   if (!withSidebar) {
     return (
-      <main className="min-h-screen bg-navy">
+      <main className="min-h-screen bg-[#0a0a0a]">
         {children}
       </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-navy">
+    <div className="min-h-screen bg-[#0a0a0a]">
       <Sidebar />
       <main
         className={`

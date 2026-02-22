@@ -19,12 +19,12 @@ export function ProjectInsights({ project, results }: Props) {
   return (
     <Card variant="elevated" padding="lg">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center">
-          <Lightbulb className="w-5 h-5 text-gold" />
+        <div className="w-10 h-10 rounded-full bg-[#c9a66b]/10 flex items-center justify-center">
+          <Lightbulb className="w-5 h-5 text-[#c9a66b]" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold text-text-primary">Project Insights</h2>
-          <p className="text-sm text-text-secondary">Key discoveries from the analysis</p>
+          <h2 className="text-lg font-light text-[#fafafa]">Project Insights</h2>
+          <p className="text-sm text-[#888]">Key discoveries from the analysis</p>
         </div>
       </div>
 
@@ -33,11 +33,11 @@ export function ProjectInsights({ project, results }: Props) {
         <div>
           <div className="flex items-center gap-2 mb-3">
             <TrendingUp className="w-4 h-4 text-success" />
-            <h3 className="font-medium text-text-primary">What We Found</h3>
+            <h3 className="font-light text-[#fafafa]">What We Found</h3>
           </div>
           <ul className="space-y-2">
             {keyFindings.map((finding, index) => (
-              <li key={index} className="flex items-start gap-2 text-sm text-text-secondary">
+              <li key={index} className="flex items-start gap-2 text-sm text-[#888]">
                 <CheckCircle className="w-4 h-4 text-success shrink-0 mt-0.5" />
                 <span>{finding}</span>
               </li>
@@ -49,11 +49,11 @@ export function ProjectInsights({ project, results }: Props) {
         <div>
           <div className="flex items-center gap-2 mb-3">
             <AlertTriangle className="w-4 h-4 text-warning" />
-            <h3 className="font-medium text-text-primary">What Could Be Improved</h3>
+            <h3 className="font-light text-[#fafafa]">What Could Be Improved</h3>
           </div>
           <ul className="space-y-2">
             {improvements.map((improvement, index) => (
-              <li key={index} className="flex items-start gap-2 text-sm text-text-secondary">
+              <li key={index} className="flex items-start gap-2 text-sm text-[#888]">
                 <Target className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                 <span>{improvement}</span>
               </li>
@@ -62,13 +62,13 @@ export function ProjectInsights({ project, results }: Props) {
         </div>
 
         {/* Key Metrics Snapshot */}
-        <div className="pt-4 border-t border-slate/20">
-          <h3 className="font-medium text-text-primary mb-4">Key Metrics Snapshot</h3>
+        <div className="pt-4 border-t border-[#1a1a1a]">
+          <h3 className="font-light text-[#fafafa] mb-4">Key Metrics Snapshot</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {keyMetrics.map((metric, index) => (
-              <div key={index} className="text-center p-3 rounded-card bg-charcoal">
-                <p className="text-xs text-text-muted mb-1">{metric.label}</p>
-                <p className="text-sm font-semibold text-text-primary">{metric.value}</p>
+              <div key={index} className="text-center p-3 rounded-2xl bg-[#0f0f0f]">
+                <p className="text-xs text-[#555] mb-1">{metric.label}</p>
+                <p className="text-sm font-light text-[#fafafa]">{metric.value}</p>
               </div>
             ))}
           </div>
